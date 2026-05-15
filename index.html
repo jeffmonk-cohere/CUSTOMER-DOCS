@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Document Hub</title>
+    <link rel="stylesheet" href="./styles.css?v=2026-05-15-doc-hub-2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Customer management">
+        <header class="brand">
+          <div>
+            <p class="eyebrow">Document Repository</p>
+            <h1>Customer Docs</h1>
+          </div>
+          <button class="icon-button" id="newCustomerButton" type="button" aria-label="New customer" title="New customer">+</button>
+        </header>
+
+        <section class="panel customer-form" aria-label="Add or edit customer">
+          <div class="section-heading">
+            <h2 id="customerFormTitle">New Customer</h2>
+            <button class="text-button subtle" id="resetCustomerButton" type="button">Reset</button>
+          </div>
+
+          <label class="field">
+            <span>Customer</span>
+            <input id="customerNameInput" autocomplete="off" placeholder="Company or account name" />
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Type</span>
+              <select id="customerTypeInput">
+                <option value="customer">Customer</option>
+                <option value="prospect">Prospect</option>
+                <option value="partner">Partner</option>
+                <option value="vendor">Vendor</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Priority</span>
+              <select id="customerPriorityInput">
+                <option value="standard">Standard</option>
+                <option value="key">Key</option>
+                <option value="watch">Watch</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Main Contact</span>
+            <input id="contactInput" autocomplete="off" placeholder="Name and role" />
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Email</span>
+              <input id="emailInput" type="email" autocomplete="off" placeholder="contact@company.com" />
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input id="phoneInput" autocomplete="off" placeholder="Optional" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Tags</span>
+            <input id="customerTagsInput" autocomplete="off" placeholder="region, industry, renewal" />
+          </label>
+
+          <label class="field">
+            <span>Customer Notes</span>
+            <textarea id="customerNotesInput" rows="4" placeholder="Context, preferences, account notes"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button id="saveCustomerButton" type="button">Save Customer</button>
+            <button class="danger" id="deleteCustomerButton" type="button">Delete</button>
+          </div>
+        </section>
+
+        <section class="panel directory" aria-label="Customer directory">
+          <div class="section-heading">
+            <h2>Customers</h2>
+            <button class="text-button subtle" id="showAllCustomersButton" type="button">All</button>
+          </div>
+          <label class="field">
+            <span>Search</span>
+            <input id="customerSearchInput" type="search" placeholder="Customer, contact, tag..." />
+          </label>
+          <div class="customer-list" id="customerList"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="workspaceEyebrow">All Customers</p>
+            <h2 id="workspaceTitle">Centralized document repository</h2>
+          </div>
+          <div class="top-actions">
+            <button id="newDocumentButton" type="button">New Document Link</button>
+            <button id="exportButton" type="button">Export JSON</button>
+            <label class="import-button">
+              Import
+              <input id="importInput" type="file" accept="application/json" />
+            </label>
+          </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Repository summary">
+          <article class="metric">
+            <span>Customers</span>
+            <strong id="totalCustomers">0</strong>
+          </article>
+          <article class="metric">
+            <span>Documents</span>
+            <strong id="totalDocuments">0</strong>
+          </article>
+          <article class="metric">
+            <span>Categories</span>
+            <strong id="totalCategories">0</strong>
+          </article>
+          <article class="metric">
+            <span>Favorites</span>
+            <strong id="favoriteDocuments">0</strong>
+          </article>
+        </section>
+
+        <section class="controls-row" aria-label="Document controls">
+          <div class="view-tabs" aria-label="Views">
+            <button class="tab active" data-view="customer" type="button">Customer</button>
+            <button class="tab" data-view="library" type="button">Library</button>
+            <button class="tab" data-view="favorites" type="button">Favorites</button>
+          </div>
+          <div class="filters">
+            <input id="documentSearchInput" type="search" placeholder="Search documents..." />
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="customer-view" id="customerView" aria-label="Documents by customer"></section>
+        <section class="library-view hidden" id="libraryView" aria-label="Document library"></section>
+        <section class="favorites-view hidden" id="favoritesView" aria-label="Favorite documents"></section>
+      </main>
+
+      <aside class="detail-panel" aria-label="Document details">
+        <section class="panel document-editor" aria-label="Add or edit document link">
+          <div class="section-heading">
+            <h2 id="documentFormTitle">New Document Link</h2>
+            <button class="text-button subtle" id="resetDocumentButton" type="button">Reset</button>
+          </div>
+
+          <label class="field">
+            <span>Customer</span>
+            <select id="documentCustomerInput"></select>
+          </label>
+
+          <label class="field">
+            <span>Document Title</span>
+            <input id="documentTitleInput" autocomplete="off" placeholder="Proposal, MSA, deck, notes..." />
+          </label>
+
+          <label class="field">
+            <span>URL or File Path</span>
+            <input id="documentUrlInput" autocomplete="off" placeholder="https://... or /Users/..." />
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Category</span>
+              <input id="documentCategoryInput" autocomplete="off" placeholder="Proposal, Legal, Security..." />
+            </label>
+            <label class="field">
+              <span>Type</span>
+              <select id="documentTypeInput">
+                <option value="doc">Doc</option>
+                <option value="deck">Deck</option>
+                <option value="sheet">Sheet</option>
+                <option value="pdf">PDF</option>
+                <option value="folder">Folder</option>
+                <option value="link">Link</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Owner</span>
+              <input id="documentOwnerInput" autocomplete="off" placeholder="Who owns this?" />
+            </label>
+            <label class="field">
+              <span>Updated</span>
+              <input id="documentUpdatedInput" type="date" />
+            </label>
+          </div>
+
+          <label class="check-row">
+            <input id="documentFavoriteInput" type="checkbox" />
+            <span>Mark as favorite</span>
+          </label>
+
+          <label class="field">
+            <span>Notes</span>
+            <textarea id="documentNotesInput" rows="4" placeholder="What this document is for, status, or key context"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button id="saveDocumentButton" type="button">Save Document</button>
+            <button class="danger" id="deleteDocumentButton" type="button">Delete</button>
+          </div>
+        </section>
+
+        <section class="detail-content">
+          <div class="empty-detail" id="emptyDetail">
+            <p class="eyebrow">Details</p>
+            <h2>Select a customer or document</h2>
+            <p>Customer context and document details will show here.</p>
+          </div>
+
+          <div class="detail-body hidden" id="detailBody">
+            <div class="detail-header">
+              <div>
+                <p class="eyebrow" id="detailEyebrow">Document</p>
+                <h2 id="detailTitle"></h2>
+              </div>
+              <span class="status-pill" id="detailPill"></span>
+            </div>
+
+            <dl class="detail-meta">
+              <div>
+                <dt id="detailMetaOneLabel">Customer</dt>
+                <dd id="detailMetaOne"></dd>
+              </div>
+              <div>
+                <dt id="detailMetaTwoLabel">Updated</dt>
+                <dd id="detailMetaTwo"></dd>
+              </div>
+            </dl>
+
+            <section class="detail-section">
+              <div class="section-heading">
+                <h3>Location</h3>
+                <button class="text-button subtle" id="copyLinkButton" type="button">Copy</button>
+              </div>
+              <a id="detailLink" target="_blank" rel="noreferrer"></a>
+            </section>
+
+            <section class="detail-section">
+              <h3>Notes</h3>
+              <p class="notes" id="detailNotes"></p>
+            </section>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js?v=2026-05-15-doc-hub-2"></script>
+  </body>
+</html>
